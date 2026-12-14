@@ -16,7 +16,7 @@ export default async function SidebarServer({ workspaceId }: { workspaceId: stri
     // Fetch the active documents for this workspace
     const documents = await db.document.findMany({
         where: {
-            organization: { slug: workspaceId },
+            organization: { slug: workspaceId, members: { some: { userId } } },
             isArchived: false,
         },
         orderBy: {
