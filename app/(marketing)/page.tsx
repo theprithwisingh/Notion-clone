@@ -345,7 +345,7 @@ export default function Page() {
                         >
                             Where teams and{" "}
                             <br className="hidden sm:block" />
-                            agents{" "}
+                            ideas{" "}
                             <span className="relative inline-flex items-center">
                                 <span className="relative z-10 bg-gradient-to-r from-orange-500 to-rose-500 bg-clip-text text-transparent px-1">Build</span>
                                 <span className="absolute inset-0 bg-orange-100/60 rounded-xl -skew-x-2" aria-hidden="true" />
@@ -355,21 +355,26 @@ export default function Page() {
 
                         {/* Subheading */}
                         <p className="mt-6 text-lg md:text-xl text-gray-500 max-w-2xl mx-auto leading-relaxed animate-fade-in-up delay-200">
-                            Keepr is an all-in-one workspace where notes, documents, tasks,lecture,socialmedia content, scheduling
-                            projects, databases, and AI agents coexist. One platform to replace them all.
+                            Keepr is a team workspace where notes, docs and projects live together:
+                            nested pages, a block editor, instant search and one-click sharing.
                         </p>
 
                         {/* CTA */}
                         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-10 animate-fade-in-up delay-300">
-                            <a href="#" className="group inline-flex items-center gap-2 bg-gray-900 text-white text-sm font-semibold px-7 py-3.5 rounded-xl hover:bg-gray-800 transition-all duration-200 shadow-lg shadow-gray-900/10 hover:shadow-xl hover:shadow-gray-900/15 active:scale-[0.97]">
+                            <a href="/sign-up" className="group inline-flex items-center gap-2 bg-gray-900 text-white text-sm font-semibold px-7 py-3.5 rounded-xl hover:bg-gray-800 transition-all duration-200 shadow-lg shadow-gray-900/10 hover:shadow-xl hover:shadow-gray-900/15 active:scale-[0.97]">
                                 Get Keepr free
                                 <ArrowRightIcon className="transition-transform duration-200 group-hover:translate-x-0.5" />
                             </a>
-                            <a href="#" className="group inline-flex items-center gap-1 text-sm text-gray-500 font-medium hover:text-gray-900 transition-colors px-4 py-3">
-                                Request a demo
+                            <a href="/sign-in" className="group inline-flex items-center gap-1 text-sm text-gray-500 font-medium hover:text-gray-900 transition-colors px-4 py-3">
+                                Log in
                                 <ChevronRightIcon className="transition-transform duration-200 group-hover:translate-x-0.5" />
                             </a>
                         </div>
+
+                        {/* Honest context for visitors */}
+                        <p className="mt-6 text-xs text-gray-400">
+                            Portfolio project by Prithwi Singh · AI features shown below are on the roadmap
+                        </p>
                     </div>
                 </section>
 
@@ -390,8 +395,8 @@ export default function Page() {
                                 Keep work moving 24/7.
                             </h2>
                             <p className="mt-4 text-lg text-gray-500 leading-relaxed">
-                                AI agents that create tasks, organize information, summarize documents,
-                                assign work, and automate workflows — even when your team is offline.
+                                On the roadmap: AI agents that create tasks, organize information, summarize
+                                documents and automate workflows, even when your team is offline.
                             </p>
                         </div>
 
@@ -442,8 +447,8 @@ export default function Page() {
                                 Ask your on-demand assistants.
                             </h2>
                             <p className="mt-4 text-lg text-gray-500 leading-relaxed">
-                                You ask the question. Keepr Agent does the work — searching across your
-                                entire workspace and responding immediately.
+                                On the roadmap: ask a question and Keepr&apos;s assistant searches your
+                                whole workspace and answers with the source pages.
                             </p>
                         </div>
 
@@ -557,10 +562,10 @@ export default function Page() {
                         {/* Stats */}
                         <div className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-gray-200/60 pt-12">
                             {[
-                                { value: "50K+", label: "Teams collaborating" },
-                                { value: "2M+", label: "Docs created" },
-                                { value: "99.99%", label: "Uptime SLA" },
-                                { value: "<50ms", label: "API latency" },
+                                { value: "13", label: "Editor block types" },
+                                { value: "⌘K", label: "Search every workspace" },
+                                { value: "1-click", label: "Public share links" },
+                                { value: "Auto", label: "Save as you type" },
                             ].map(stat => (
                                 <div key={stat.label} className="text-center py-2">
                                     <p className="text-3xl md:text-4xl font-bold text-gray-900 tracking-tight tabular-nums">{stat.value}</p>
@@ -576,47 +581,42 @@ export default function Page() {
                     <div className="max-w-7xl mx-auto px-5 lg:px-8">
                         <div className="max-w-2xl mb-16">
                             <h2 id="social-proof-heading" className="text-[clamp(2rem,5vw,3.5rem)] font-bold text-gray-900 tracking-tight leading-[1.08]">
-                                Trusted by teams that ship.
+                                Built for teams that ship.
                             </h2>
                         </div>
 
                         {/* Logo strip */}
-                        <div className="flex flex-wrap items-center gap-x-12 gap-y-4 mb-16" aria-label="Trusted by these companies">
-                            {["Vercel", "Stripe", "Linear", "Figma", "Supabase", "Loom"].map(name => (
+                        <div className="flex flex-wrap items-center gap-x-12 gap-y-4 mb-16" aria-label="Built with">
+                            {["Next.js", "React", "PostgreSQL", "Prisma", "Tiptap", "Vercel"].map(name => (
                                 <span key={name} className="text-xl font-bold text-gray-900/20 tracking-tight select-none">{name}</span>
                             ))}
                         </div>
 
-                        {/* Testimonial feature */}
+                        {/* Use cases (no invented testimonials) */}
                         <div className="grid md:grid-cols-3 gap-5">
                             {[
                                 {
-                                    quote: "Keepr replaced five separate tools for us. Notes, tasks, docs, wikis, and project tracking — all in one place. The AI agents handle triage and summaries while we focus on building.",
-                                    name: "Sarah Chen",
-                                    role: "VP Engineering, Acme",
+                                    quote: "Keep product specs, meeting notes and decisions in one workspace per team, organized as nested pages instead of scattered files.",
+                                    name: "Startup teams",
+                                    role: "Docs and decisions in one place",
                                     color: "bg-rose-500",
                                 },
                                 {
-                                    quote: "Finally, a workspace that actually understands context. I ask the AI to find last quarter's roadmap decisions and it pulls the exact doc with a summary. This is how tools should work.",
-                                    name: "Marcus Rivera",
-                                    role: "Staff Engineer, Vercel",
+                                    quote: "Write runbooks and onboarding guides with code blocks, tables and task lists, then find any page in seconds with ⌘K search.",
+                                    name: "Engineering teams",
+                                    role: "Runbooks and internal docs",
                                     color: "bg-violet-500",
                                 },
                                 {
-                                    quote: "We consolidated everything into Keepr in a weekend. The import was seamless, the team adopted it immediately, and the AI meeting summaries alone save us hours every week.",
-                                    name: "Priya Sharma",
-                                    role: "Head of Product, Loom",
+                                    quote: "Share a read-only link with a client or classmate in one click, and revoke it whenever you want.",
+                                    name: "Freelancers and students",
+                                    role: "Share work without accounts",
                                     color: "bg-sky-500",
                                 },
                             ].map(t => (
                                 <figure key={t.name} className="bg-white rounded-2xl border border-gray-200/60 p-6 md:p-7 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300">
-                                    <div className="flex gap-0.5 mb-4" aria-label="5 out of 5 stars">
-                                        {Array.from({ length: 5 }).map((_, i) => (
-                                            <StarIcon key={i} className="text-amber-400" />
-                                        ))}
-                                    </div>
                                     <blockquote className="text-[15px] text-gray-600 leading-[1.7] mb-6">
-                                        &ldquo;{t.quote}&rdquo;
+                                        {t.quote}
                                     </blockquote>
                                     <figcaption className="flex items-center gap-3">
                                         <div className={`w-9 h-9 rounded-full ${t.color} flex items-center justify-center text-white text-xs font-bold`}>{t.name.charAt(0)}</div>
@@ -669,12 +669,12 @@ export default function Page() {
                                 },
                                 {
                                     name: "Pro", price: "$10", period: "/user/mo",
-                                    features: ["Unlimited members", "AI agents & assistants", "Advanced integrations", "Priority support"],
+                                    features: ["Unlimited members", "AI assistant (coming soon)", "Advanced integrations", "Priority support"],
                                     highlight: true, cta: "Start free trial",
                                 },
                                 {
                                     name: "Enterprise", price: "Custom", period: "",
-                                    features: ["SSO & SAML", "Audit logs", "Dedicated account manager", "99.99% SLA"],
+                                    features: ["SSO & SAML", "Audit logs", "Dedicated account manager", "Custom onboarding"],
                                     highlight: false, cta: "Contact sales",
                                 },
                             ].map(plan => (
@@ -712,7 +712,7 @@ export default function Page() {
                         <div className="col-span-2">
                             <div className="mb-4"><KeeprLogo size="small" /></div>
                             <p className="text-sm text-gray-400 leading-relaxed max-w-xs">
-                                The all-in-one workspace where<br />teams and AI agents build together.
+                                The workspace where<br />teams write, plan and build together.
                             </p>
                         </div>
                         {[
@@ -732,7 +732,7 @@ export default function Page() {
                         ))}
                     </div>
                     <div className="mt-16 pt-8 border-t border-gray-100 flex flex-col md:flex-row items-center justify-between gap-4">
-                        <p className="text-xs text-gray-400">&copy; {new Date().getFullYear()} Keepr, Inc. All rights reserved.</p>
+                        <p className="text-xs text-gray-400">&copy; {new Date().getFullYear()} Keepr · Portfolio project by Prithwi Singh</p>
                         <div className="flex items-center gap-3">
                             {[
                                 { label: "X (Twitter)", icon: "X" },
