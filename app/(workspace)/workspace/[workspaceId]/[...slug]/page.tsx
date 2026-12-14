@@ -5,6 +5,7 @@ import ShareButton from "@/components/workspace/share-button";
 import { logDocumentView } from "@/app/actions/documents";
 import { db } from "@/lib/db";
 import { notFound } from "next/navigation";
+import { requireWorkspaceMember } from "@/lib/access";
 
 export default async function DocumentPage({ 
     params 
@@ -15,12 +16,15 @@ export default async function DocumentPage({
     // The slug is an array of path segments. We only care about the last one (the actual document ID)
     const documentId = slug[slug.length - 1];
 
+    // Only members of this workspace can read its pages (404 otherwise)
+    const { organizationId } = await requireWorkspaceMember(workspaceId);
+
     // Log the view for Recent Pages (this runs safely on the server side)
     await logDocumentView(documentId);
 
     // Fetch initial document data on the server (including shareLink for the Share button)
-    const document = await db.document.findUnique({
-        where: { id: documentId },
+    const document = await db.document.findFirst({
+        where: { id: documentId, organizationId },
         select: { id: true, title: true, content: true, icon: true, coverImage: true, shareLink: true }
     });
 
