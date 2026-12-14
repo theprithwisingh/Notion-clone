@@ -45,7 +45,7 @@ Small teams lose time hunting for information spread across Google Docs, chat th
 - Trash with restore, permanent delete and "empty trash"
 
 **Sharing**
-- One-click share link for any page (random token), revocable at any time
+- One-click public share link for any page (random token): read-only, opens without signing in, revocable at any time
 
 ## Tech stack
 
@@ -72,7 +72,7 @@ flowchart LR
 
 - **Route groups:** `app/(marketing)` landing page · `app/(auth)` sign-in / sign-up · `app/(workspace)` the app · `app/(public)/shared/[token]` shared pages
 - **Data model:** `User`, `Organization`, `Member` (with role), `Document` (self-referencing for nested pages), `Favorite`, `ViewHistory`, `DocumentShare`
-- **Mutations** go through Server Actions that check the signed-in user's workspace membership before writing
+- **Access control:** every workspace page and every Server Action checks the signed-in user's membership; shared pages are rendered through the editor schema so unsafe HTML is dropped
 
 ## Quick local setup
 
@@ -102,7 +102,6 @@ For Google sign-in, add `http://localhost:3000/api/auth/google/callback` as an a
 
 - [ ] Members management and workspace settings
 - [ ] Guest access: invite people to a single page as Viewer or Editor
-- [ ] Share links that open without signing in
 - [ ] Password reset by email
 - [ ] Notifications
 - [ ] AI: summarize a page, and "ask your workspace" answers grounded in your docs
