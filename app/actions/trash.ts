@@ -38,6 +38,11 @@ export async function emptyTrash(workspaceSlug: string) {
 
         if (!member) return { success: false, error: "Forbidden" };
 
+        // Emptying the whole trash deletes pages for everyone, so only owners can do it
+        if (member.role !== "owner") {
+            return { success: false, error: "Only the workspace owner can empty the trash" };
+        }
+
         // Delete all trashed documents in this workspace
         const result = await db.document.deleteMany({
             where: {
