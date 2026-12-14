@@ -32,6 +32,13 @@ export async function GET(request: NextRequest) {
 
   try {
     // Step 1: Get the authorization code from the URL
+    // The state must match the one we stored when the login started
+    const state = request.nextUrl.searchParams.get("state");
+    const expectedState = request.cookies.get("keepr-oauth-state")?.value;
+    if (!state || !expectedState || state !== expectedState) {
+      return NextResponse.redirect(new URL("/sign-in?error=google_failed", appUrl));
+    }
+
     const code = request.nextUrl.searchParams.get("code");
 
     if (!code) {
