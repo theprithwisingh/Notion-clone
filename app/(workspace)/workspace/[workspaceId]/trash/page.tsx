@@ -9,7 +9,7 @@
 //
 // The TrashClient handles all the interactivity (search, pagination,
 // confirmation dialogs) on the client side.
-// ─────────────────────────────────────────────────────────────
+// ────────────────────────────────────────────────────────────
 
 import React from "react";
 import { db } from "@/lib/db";
@@ -25,7 +25,7 @@ export default async function TrashPage({ params }: { params: Promise<{ workspac
     // Fetch all trashed documents in this workspace
     const trashedDocuments = await db.document.findMany({
         where: {
-            organization: { slug: workspaceId },
+            organization: { slug: workspaceId, members: { some: { userId } } },
             isArchived: true,
         },
         orderBy: {
