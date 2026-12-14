@@ -35,7 +35,7 @@ async function verifyDocumentAccess(documentId: string) {
 
     const document = await db.document.findUnique({
         where: { id: documentId },
-        select: { organizationId: true, organization: { select: { slug: true } } },
+        select: { organizationId: true, userId: true, organization: { select: { slug: true } } },
     });
 
     if (!document) throw new ActionError("Document not found");
@@ -50,7 +50,7 @@ async function verifyDocumentAccess(documentId: string) {
     });
 
     if (!member) throw new ActionError("Forbidden access to document");
-    return { userId, document };
+    return { userId, document, role: member.role };
 }
 
 export async function createDocument(workspaceSlug: string, parentDocumentId?: string) {
@@ -128,7 +128,12 @@ export async function restoreDocument(documentId: string) {
 
 export async function permanentDeleteDocument(documentId: string) {
     try {
-        const { document } = await verifyDocumentAccess(documentId);
+        const { userId, document, role } = await verifyDocumentAccess(documentId);
+
+        // Only the workspace owner or the page's author can delete it for good
+        if (role !== "owner" && document.userId !== userId) {
+            throw new ActionError("Only the workspace owner or the page's author can permanently delete it");
+        }
 
         await db.document.delete({
             where: { id: documentId },
