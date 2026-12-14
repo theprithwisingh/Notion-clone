@@ -20,6 +20,9 @@ import { getAuthFromCookies } from "@/lib/auth";
 import { revalidatePath } from "next/cache";
 import crypto from "crypto";
 
+// Roles that can be granted through sharing ("owner" is never grantable)
+const SHAREABLE_ROLES = ["viewer", "editor"];
+
 // ─── Helper: Verify the user owns or can manage this document ───
 async function verifyDocumentOwner(documentId: string) {
     const userId = await getAuthFromCookies();
@@ -107,6 +110,9 @@ export async function inviteUser(
     role: string = "viewer"
 ) {
     try {
+        if (!SHAREABLE_ROLES.includes(role)) {
+            return { success: false, error: "Role must be viewer or editor" };
+        }
         const { document } = await verifyDocumentOwner(documentId);
 
         // Look up the user by their email
@@ -183,6 +189,9 @@ export async function updateShareRole(
     role: string
 ) {
     try {
+        if (!SHAREABLE_ROLES.includes(role)) {
+            return { success: false, error: "Role must be viewer or editor" };
+        }
         const { document } = await verifyDocumentOwner(documentId);
 
         await db.documentShare.update({
