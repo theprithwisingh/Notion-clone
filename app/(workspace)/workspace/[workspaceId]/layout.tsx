@@ -1,5 +1,6 @@
 import React from "react";
 import SidebarServer from "@/components/workspace/sidebar-server";
+import { requireWorkspaceMember } from "@/lib/access";
 
 export default async function WorkspaceIdLayout({
     children,
@@ -9,6 +10,9 @@ export default async function WorkspaceIdLayout({
     params: Promise<{ workspaceId: string }>;
 }) {
     const { workspaceId } = await params;
+
+    // Only members of this workspace can open it (404 otherwise)
+    await requireWorkspaceMember(workspaceId);
 
     return (
         <div className="flex h-screen overflow-hidden">
