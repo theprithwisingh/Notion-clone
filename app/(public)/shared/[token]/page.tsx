@@ -17,6 +17,7 @@ import React from "react";
 import { db } from "@/lib/db";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import ReadOnlyContent from "@/components/workspace/read-only-content";
 
 export default async function SharedDocumentPage({
     params,
@@ -58,7 +59,7 @@ export default async function SharedDocumentPage({
                         href="/sign-in"
                         className="text-sm text-blue-600 hover:text-blue-800 font-medium transition-colors"
                     >
-                        Sign in to BrainSpace
+                        Sign in to Keepr
                     </Link>
                 </div>
             </div>
@@ -71,12 +72,9 @@ export default async function SharedDocumentPage({
                     {document.title || "Untitled"}
                 </h1>
 
-                {/* Body — render the stored HTML content */}
+                {/* Body — rendered through the editor schema, so unsafe HTML is dropped */}
                 {document.content ? (
-                    <div
-                        className="prose prose-lg prose-gray max-w-none"
-                        dangerouslySetInnerHTML={{ __html: document.content }}
-                    />
+                    <ReadOnlyContent html={document.content} />
                 ) : (
                     <p className="text-gray-400 italic">This page is empty.</p>
                 )}
