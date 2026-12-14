@@ -155,7 +155,18 @@ export default function TrashClient({ workspaceId, initialDocuments }: TrashClie
             onConfirm: () => {
                 setConfirmDialog((prev) => ({ ...prev, isOpen: false }));
                 startTransition(async () => {
-                    await permanentDeleteDocument(docId);
+                    const res = await permanentDeleteDocument(docId);
+                    if (!res.success) {
+                        // Tell the user why nothing happened (e.g. only owners can do this)
+                        setConfirmDialog({
+                            isOpen: true,
+                            title: "Not allowed",
+                            message: res.error || "Something went wrong. Please try again.",
+                            confirmLabel: "OK",
+                            isDestructive: false,
+                            onConfirm: () => setConfirmDialog((prev) => ({ ...prev, isOpen: false })),
+                        });
+                    }
                 });
             },
         });
@@ -171,7 +182,18 @@ export default function TrashClient({ workspaceId, initialDocuments }: TrashClie
             onConfirm: () => {
                 setConfirmDialog((prev) => ({ ...prev, isOpen: false }));
                 startTransition(async () => {
-                    await emptyTrash(workspaceId);
+                    const res = await emptyTrash(workspaceId);
+                    if (!res.success) {
+                        // Tell the user why nothing happened (e.g. only owners can do this)
+                        setConfirmDialog({
+                            isOpen: true,
+                            title: "Not allowed",
+                            message: res.error || "Something went wrong. Please try again.",
+                            confirmLabel: "OK",
+                            isDestructive: false,
+                            onConfirm: () => setConfirmDialog((prev) => ({ ...prev, isOpen: false })),
+                        });
+                    }
                 });
             },
         });
