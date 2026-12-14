@@ -39,6 +39,9 @@ const PUBLIC_PATHS = [
   "/forgot-password",
   "/features",
   "/pricing",
+  "/blog",
+  "/contact",
+  "/shared",         // Public read-only share links (/shared/[token])
   "/api/auth",       // All auth API routes must be public (login, register, etc.)
 ];
 
