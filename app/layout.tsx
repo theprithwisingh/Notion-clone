@@ -3,8 +3,8 @@ import "./globals.css";
 
 
 export const metadata: Metadata = {
-  title: "Keepr — Where teams and agents build together",
-  description: "Keepr is the all-in-one AI-powered workspace where notes, docs, tasks, projects, and intelligent agents work together. Plan, build, and ship — supercharged with automation.",
+  title: "Keepr — Team workspace for docs and knowledge",
+  description: "Keepr is a team workspace with nested pages, a block editor, instant search and one-click sharing. A portfolio project by Prithwi Singh.",
 };
 
 export default function RootLayout({
