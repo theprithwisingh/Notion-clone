@@ -82,7 +82,12 @@ export default function LoginPage() {
             // Login successful! Redirect the user.
             // If they were trying to access a specific page before being
             // redirected to login, send them back there. Otherwise, go to /workspace.
-            const redirectTo = searchParams.get("redirect") || "/workspace";
+            const requested = searchParams.get("redirect");
+            // Only follow paths on this site (blocks open redirects like ?redirect=https://evil.com)
+            const redirectTo =
+                requested && requested.startsWith("/") && !requested.startsWith("//") && !requested.startsWith("/\\")
+                    ? requested
+                    : "/workspace";
             router.push(redirectTo);
             router.refresh(); // Refresh server components to reflect the new auth state
         } catch {
