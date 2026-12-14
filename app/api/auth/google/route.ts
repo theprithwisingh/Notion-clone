@@ -20,6 +20,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import { NextResponse } from "next/server";
+import crypto from "crypto";
 
 export async function GET() {
   const clientId = process.env.GOOGLE_CLIENT_ID;
@@ -44,6 +45,18 @@ export async function GET() {
   googleAuthUrl.searchParams.set("access_type", "offline"); // Get a refresh token too
   googleAuthUrl.searchParams.set("prompt", "consent");      // Always show the consent screen
 
+  // Random state, checked in the callback, so nobody can log a user into someone else's account
+  const state = crypto.randomBytes(16).toString("hex");
+  googleAuthUrl.searchParams.set("state", state);
+
   // Redirect the user to Google
-  return NextResponse.redirect(googleAuthUrl.toString());
+  const response = NextResponse.redirect(googleAuthUrl.toString());
+  response.cookies.set("keepr-oauth-state", state, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/api/auth/google",
+    maxAge: 60 * 10, // 10 minutes
+  });
+  return response;
 }
